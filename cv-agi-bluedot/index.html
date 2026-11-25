@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Alejandro Guerrero Padrés — CV</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 16px 48px;
+    background: #f3f3ef;
+    color: #111;
+    font-family: "Charter", "Georgia", "Times New Roman", serif;
+  }
+  .toolbar {
+    max-width: 816px;
+    margin: 0 auto 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+  }
+  .toolbar-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+  .toolbar a {
+    color: #1f2937;
+    text-decoration: none;
+  }
+  .toolbar a:hover {
+    text-decoration: underline;
+  }
+  .btn-primary {
+    display: inline-block;
+    padding: 7px 14px;
+    background: #111;
+    color: #fff !important;
+    border-radius: 5px;
+    font-weight: 600;
+    text-decoration: none !important;
+  }
+  .btn-primary:hover {
+    background: #333;
+  }
+  .sheet {
+    max-width: 816px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 42px 64px 44px;
+    border: 1px solid #e2e2dc;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    font-size: 14.5px;
+    line-height: 1.42;
+  }
+  .sheet a { color: inherit; text-decoration: none; }
+  .sheet a:hover { text-decoration: underline; }
+  .name { text-align: center; font-size: 28px; font-weight: 700; margin: 0 0 4px; }
+  .contact { text-align: center; font-size: 13.5px; color: #2c2c2c; line-height: 1.4; }
+  .contact span { white-space: nowrap; }
+  .sep { margin: 0 7px; color: #777; }
+  hr { border: 0; border-top: 1px solid #111; margin: 12px 0 9px; }
+  .section { display: flex; align-items: flex-start; }
+  .label { width: 126px; flex: none; font-weight: 700; font-size: 15.5px; padding-right: 12px; }
+  .content { flex: 1; min-width: 0; }
+  .row { display: flex; justify-content: space-between; gap: 12px; }
+  .l { font-weight: 700; }
+  .row .r { white-space: nowrap; color: #222; }
+  .sub { color: #222; }
+  .block { margin-bottom: 10px; }
+  .block:last-child { margin-bottom: 0; }
+  ul { margin: 3px 0 0; padding-left: 18px; }
+  li { margin-bottom: 3px; }
+  .skillgroup { margin-bottom: 4px; }
+  .skillgroup:last-child { margin-bottom: 0; }
+  .skillgroup .h { font-weight: 700; }
+  .courses { margin-top: 2px; }
+  .u { text-decoration: underline !important; text-decoration-color: #888 !important; text-underline-offset: 2px; }
+  .u:hover { text-decoration-color: #111 !important; }
+
+  @media (max-width: 680px) {
+    .sheet { padding: 24px 18px 28px; font-size: 14px; }
+    .section { flex-direction: column; }
+    .label { width: auto; margin-bottom: 5px; }
+    .row { flex-wrap: wrap; gap: 2px 10px; }
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .toolbar { display: none; }
+    .sheet { box-shadow: none; border: 0; padding: 0; max-width: none; font-size: 11.2px; line-height: 1.36; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="toolbar" aria-label="CV actions and links">
+  <div class="toolbar-links">
+    <a class="btn-primary" href="./cv.pdf">Open / Download PDF</a>
+    <a href="https://github.com/nacapule">GitHub</a>
+    <a href="https://www.linkedin.com/in/alejandro-padres/">LinkedIn</a>
+    <a href="mailto:alejandro.g.padres@gmail.com">alejandro.g.padres@gmail.com</a>
+  </div>
+</nav>
+
+<main class="sheet">
+  <div class="name">Alejandro Guerrero Padrés</div>
+  <div class="contact">
+    <span>Mexico City, Mexico</span><span class="sep">|</span>
+    <span><a class="u" href="mailto:alejandro.g.padres@gmail.com">alejandro.g.padres@gmail.com</a></span><br>
+    <span><a class="u" href="https://github.com/nacapule">github.com/nacapule</a></span><span class="sep">|</span>
+    <span><a class="u" href="https://www.linkedin.com/in/alejandro-padres/">linkedin.com/in/alejandro-padres</a></span>
+  </div>
+
+  <hr>
+  <div class="section">
+    <div class="label">Summary</div>
+    <div class="content">
+      Applied mathematician and quantitative researcher building reproducible numerical simulations, statistical evaluations, and data pipelines in Python, SQL, and C++. Experienced in probabilistic forecasting, mathematical optimization, and empirical LLM evaluation. English C2; Spanish native.
+    </div>
+  </div>
+
+  <hr>
+  <div class="section">
+    <div class="label">Education</div>
+    <div class="content">
+      <div class="row"><span class="l">Universidad Nacional Autónoma de México (UNAM)</span><span class="r">9.3 / 10</span></div>
+      <div class="row"><span class="sub">B.S. in Physics</span><span class="r">2020</span></div>
+      <div class="courses"><b>Coursework:</b> Statistics, Stochastic Processes, Dynamical Systems, Convex Optimization, Operations Research</div>
+    </div>
+  </div>
+
+  <hr>
+  <div class="section">
+    <div class="label">Honors</div>
+    <div class="content">
+      <div class="block">
+        <div class="row"><span class="l">Silver Medal, Ibero-American Physics Olympiad</span><span class="r">2015</span></div>
+        <div>Highest score on the Mexican team; highest silver-medal score overall.</div>
+      </div>
+      <div class="block">
+        <div class="row"><span class="l">Gold Medal, National Physics Olympiad</span><span class="r">2014</span></div>
+      </div>
+      <div class="block">
+        <div class="row"><span class="l">Silver Medal, Latin American Astronomy and Astronautics Olympiad</span><span class="r">2014</span></div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+  <div class="section">
+    <div class="label">Experience</div>
+    <div class="content">
+      <div class="block">
+        <div class="row"><span class="l">Art of Problem Solving</span><span class="r">Sep 2025 – Present</span></div>
+        <div class="row"><span class="sub">Grader, Assistant Instructor</span><span class="r">Remote</span></div>
+        <ul>
+          <li>Evaluate advanced mathematics and physics solutions for correctness and quality of reasoning, write individualized feedback, and co-instruct live remote classes.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <div class="row"><span class="l">Wikimedia Foundation</span><span class="r">Dec 2021 – Mar 2022</span></div>
+        <div class="row"><span class="sub">Data Engineering</span><span class="r">Remote</span></div>
+        <ul>
+          <li>Automated manual review with an end-to-end Python and SQL pipeline detecting, classifying, and ingesting new Wikipedia articles into Wikidata, with validation and integrity checks.</li>
+          <li>Built regex classifiers that raised daily capacity 150% and expanded coverage from two languages to five.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <div class="row"><span class="l">Instituto de Ciencias Físicas, UNAM</span><span class="r">Sep 2019 – May 2020</span></div>
+        <div class="row"><span class="sub">Quantitative Researcher</span><span class="r">Mexico City</span></div>
+        <ul>
+          <li>Built reproducible Python pipelines for Nikkei 225 market data, using time-series analysis, hypothesis tests, and rolling-correlation plots to identify structural shifts in asset co-movement.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+  <div class="section">
+    <div class="label">Projects</div>
+    <div class="content">
+      <div class="block">
+        <div class="row"><span class="l">LGCA — Lattice-Gas Cellular Automaton Lab &amp; Study</span><span class="r">C++ | WebAssembly | Python</span></div>
+        <ul>
+          <li>Made a research group's C++ lattice-gas simulator up to 2× faster on main model settings and compiled it into a public WebAssembly browser lab with automated state-for-state parity checks against the reference code.</li>
+          <li>Built resumable parallel batch-sweep tools across grid sizes and horizons. On a 360×360 grid, doubling runs from 640,000 to 1.28 million steps raised average late-run cluster density 62% across four seeds, overturning a pattern that looked settled at 640,000 steps.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <div class="row"><span class="l">BNPL Fraud Workbench</span><span class="r">Python | MySQL | ML | LLM Eval</span></div>
+        <ul>
+          <li>Built a pre-registered 200-case evaluation of Claude and GPT drafting cited case memos under a written rulebook, using deterministic Python checks and 40 perturbation tests; one model chose a permitted action in all 200 cases yet failed 6 on citations, including citing a nonexistent clause (§4.4).</li>
+          <li>Simulated seven policies across 10 seeds and 11 conditions with delayed labels and fixed review capacity; gradient boosting beat baseline rules by $889 per 1,000 orders but breached the customer-loss guardrail under an acquisition surge.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <div class="row"><span class="l">HFC Forecast Aggregation</span><span class="r">Python | Pandas | Statistics</span></div>
+        <ul>
+          <li>Completed a paid 10-hour Forecasting Research Institute task comparing five probability-pooling rules and age weighting on 187 IARPA forecasting questions (750,181 rows). Halving weight per day of age cut Brier scores <span style="white-space: nowrap">12.6–14.8%</span> across three methods using only prior-day forecasts.</li>
+        </ul>
+      </div>
+      <div class="block">
+        <div class="row"><span class="l">Inventory Replenishment Under a Capacity Limit</span><span class="r">Python | SQL | Optimization</span></div>
+        <ul>
+          <li>Reconciled 1,044,848 invoice lines and simulated 52 weekly restocking decisions for 20 products under a shared capacity limit, comparing an exact convex marginal optimizer (verified by exhaustive enumeration) against four alternatives using paired moving-block bootstraps, 11 predeclared sensitivities, and 165 unit tests.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+  <div class="section">
+    <div class="label">Skills</div>
+    <div class="content">
+      <div class="skillgroup"><span class="h">Languages &amp; Data:</span> Python (NumPy, SciPy, Pandas, scikit-learn, Statsmodels), C++/WebAssembly, SQL (MySQL, DuckDB, PostgreSQL, SQLite), R</div>
+      <div class="skillgroup"><span class="h">Methods:</span> Statistical modeling, probabilistic forecasting, mathematical optimization, stochastic simulation, bootstrap inference, empirical LLM evaluation</div>
+      <div class="skillgroup"><span class="h">Engineering:</span> Reproducible pipelines, automated testing, GitHub Actions CI, Git, Docker, technical writing</div>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>
