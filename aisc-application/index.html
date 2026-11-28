@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Alejandro Guerrero Padrés — AI Safety Camp application</title>
+<meta name="description" content="Answer to “What skills and experiences are you bringing?”, with CV.">
+<style>
+  /* One typeface, the same one the CV is set in. Text sizes: 15px for the chapter
+     list, the notes and the CV, 17px for the answer, 24px for the question.
+
+     The page flows continuously from the Answer into the CV. On desktop, Answer
+     and CV sit in a sticky left-hand chapter list that jumps between #answer
+     and #cv and tracks the chapter currently in view. Print puts the Answer on
+     page 1 and the CV on page 2. */
+  :root {
+    --ink: #222;
+    --ink-2: #45453f;
+    --muted: #686862;
+    --paper: #fff;
+    --rule: #e4e4df;
+    --rule-2: #c6c6c0;
+    --link: #244a7c;
+    --link-line: #b4c1d3;
+    --serif: "Charter", "Bitstream Charter", "Sitka Text", "Cambria", "Georgia", serif;
+    --small: 15px;
+    --text: 17px;
+    --title: 24px;
+    --col: 848px;
+    --gutter: 32px;
+    --top: 56px;
+    --rail: 96px;
+    --rail-gap: 48px;
+    --rail-pad: 6px;
+    --label-w: 196px;
+    --label-gap: 28px;
+  }
+  * { box-sizing: border-box; }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: var(--text);
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  a {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-color: var(--link-line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  a:hover { text-decoration-color: currentColor; }
+  :focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  .nw { white-space: nowrap; }
+  .vh {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* ---------- Chapters: sticky list in the left margin ---------- */
+  @media screen {
+    /* The text column stays centred; the chapter list hangs in the margin beside it. */
+    body {
+      display: grid;
+      grid-template-columns:
+        minmax(calc(var(--rail) + var(--rail-gap)), 1fr)
+        minmax(0, var(--col))
+        minmax(0, 1fr);
+      align-items: start;
+      padding: var(--top) var(--gutter) 88px;
+    }
+    main { grid-column: 2; min-width: 0; }
+
+    .chapters {
+      --mark: inset 2px 0 0 var(--ink);
+      grid-column: 1;
+      justify-self: end;
+      position: sticky;
+      top: var(--top);
+      width: var(--rail);
+      margin-right: var(--rail-gap);
+      font-size: var(--small);
+      line-height: 1.5;
+      box-shadow: inset 1px 0 0 var(--rule-2);
+    }
+    .chapters a {
+      display: block;
+      padding: var(--rail-pad) 0 var(--rail-pad) 15px;
+      text-decoration-line: none;
+    }
+    /* Holds the width of the bold label, so nothing shifts when the selection moves. */
+    .chapters a::after {
+      content: attr(data-text);
+      display: block;
+      height: 0;
+      overflow: hidden;
+      visibility: hidden;
+      font-weight: 700;
+    }
+    /* The chapter currently in view: darker, bold, and marked on the rule. */
+    .chapters a[aria-current] {
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration-line: none;
+      box-shadow: var(--mark);
+    }
+    /* The first line of the answer sits on the same line as the first chapter. */
+    .answer {
+      padding-top: var(--rail-pad);
+      scroll-margin-top: var(--top);
+    }
+  }
+  @media screen and (hover: hover) {
+    .chapters a:hover { text-decoration-line: underline; }
+  }
+
+  /* ---------- The answer ---------- */
+  .kicker {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 24px;
+    margin: 0 0 6px;
+    font-size: var(--small);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .kicker-who { color: var(--ink); }
+  h1 {
+    margin: 0 0 22px;
+    font-size: var(--title);
+    line-height: 1.3;
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  .points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .point {
+    display: grid;
+    grid-template-columns: var(--label-w) minmax(0, 1fr);
+    column-gap: var(--label-gap);
+    padding: 16px 0 18px;
+    border-bottom: 1px solid var(--rule);
+  }
+  /* The side heading shares the paragraph's size and leading, so its lines
+     sit on the same baselines as the text beside it. */
+  .point h2 {
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .point p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .point p + p {
+    margin-top: 8px;
+  }
+  .closing {
+    margin: 16px 0 0 calc(var(--label-w) + var(--label-gap));
+  }
+  .closing + .closing {
+    margin-top: 6px;
+    font-size: var(--small);
+    color: var(--muted);
+  }
+  /* ---------- The CV ---------- */
+  .cv-actions {
+    margin: 0;
+    font-size: var(--small);
+    line-height: 1.2;
+    text-align: right;
+  }
+  .btn {
+    position: relative;
+    display: inline-block;
+    padding: 5px 11px;
+    border: 1px solid var(--rule-2);
+    border-radius: 4px;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  @media (hover: hover) {
+    .btn:hover { border-color: var(--ink-2); }
+  }
+  @media screen {
+    /* Continuous chapter separation: clear breathing room and a quiet rule
+       before the CV, with the Download button anchored to the CV sheet top. */
+    .cv {
+      margin-top: 64px;
+      padding-top: 56px;
+      border-top: 1px solid var(--rule);
+      scroll-margin-top: calc(var(--top) - 56px);
+    }
+    .cv-body { position: relative; }
+    .cv-actions { position: absolute; top: 2px; right: 0; }
+  }
+
+  /* Section labels take the same column as the answer's side headings. */
+  .sheet { font-size: var(--small); line-height: 1.45; }
+  .sheet a { text-underline-offset: 2px; }
+  .sheet .name { text-align: center; font-size: 22px; font-weight: 700; line-height: 1.3; margin: 0 0 5px; }
+  .sheet .contact { text-align: center; color: var(--ink-2); line-height: 1.45; }
+  .sheet .contact span { white-space: nowrap; }
+  .sheet .sep { margin: 0 7px; color: #8a8a84; }
+  .sheet hr { border: 0; border-top: 1px solid var(--rule-2); margin: 14px 0 11px; }
+  .sheet .section { display: flex; align-items: flex-start; }
+  .sheet .label { width: calc(var(--label-w) + var(--label-gap)); flex: none; margin: 0; font-weight: 700; font-size: inherit; line-height: inherit; padding-right: var(--label-gap); }
+  .sheet .content { flex: 1; min-width: 0; }
+  @media screen { .sheet .content { text-wrap: pretty; } }
+  .sheet .row { display: flex; justify-content: space-between; gap: 12px; }
+  .sheet .l { font-weight: 700; }
+  .sheet .row .r { white-space: nowrap; color: var(--ink-2); }
+  .sheet .sub { color: var(--ink-2); }
+  .sheet .block { margin-bottom: 11px; }
+  .sheet .block:last-child { margin-bottom: 0; }
+  .sheet ul { margin: 3px 0 0; padding-left: 18px; }
+  .sheet li { margin-bottom: 3px; }
+  .sheet .skillgroup { margin-bottom: 4px; }
+  .sheet .skillgroup:last-child { margin-bottom: 0; }
+  .sheet .skillgroup .h { font-weight: 700; }
+  .sheet b { font-weight: 700; }
+  .sheet .courses { margin-top: 2px; }
+
+  /* ---------- Narrower windows: a slimmer label column ---------- */
+  @media screen and (max-width: 1060px) {
+    :root { --label-w: 148px; --label-gap: 24px; }
+  }
+
+  /* ---------- No room for a left column: the chapters go across the top ---------- */
+  @media screen and (max-width: 860px) {
+    :root { --gutter: 24px; }
+    body { display: block; padding: 0 var(--gutter) 56px; }
+    .chapters {
+      --mark: inset 0 -2px 0 var(--ink);
+      position: static;
+      justify-self: normal;
+      width: auto;
+      margin: 0 0 24px;
+      padding-top: 6px;
+      display: flex;
+      gap: 28px;
+      box-shadow: inset 0 -1px 0 var(--rule-2);
+    }
+    .chapters a { position: relative; padding: 13px 0 12px; }
+    /* A larger area to tap than the word itself. */
+    .chapters a::before { content: ""; position: absolute; top: 0; bottom: 0; left: -14px; right: -14px; }
+    .answer { padding-top: 0; scroll-margin-top: 16px; }
+    .cv { margin-top: 44px; padding-top: 36px; scroll-margin-top: 12px; }
+  }
+
+  /* ---------- Phones: one column ---------- */
+  @media screen and (max-width: 720px) {
+    :root { --gutter: 18px; }
+    .kicker { margin-bottom: 10px; }
+    h1 { margin-bottom: 18px; }
+    .point { display: block; padding: 14px 0 16px; }
+    .point h2 { margin: 0 0 4px; line-height: 1.4; }
+    .closing { margin-left: 0; }
+    /* The button gets a line of its own above the name. */
+    .cv-actions { position: static; margin-bottom: 10px; }
+    .btn { padding: 8px 13px; }
+    .btn::after { content: ""; position: absolute; top: -5px; bottom: -5px; left: -4px; right: -4px; }
+    .sheet .name { margin-bottom: 3px; }
+    .sheet .contact { line-height: 1.7; }
+    .sheet .contact span { display: block; }
+    .sheet .contact .sep, .sheet .contact br { display: none; }
+    .sheet .section { flex-direction: column; }
+    .sheet .label { width: auto; margin-bottom: 4px; padding-right: 0; }
+    .sheet .content { width: 100%; }
+    .sheet .row { flex-wrap: wrap; gap: 0 10px; }
+  }
+
+  /* ---------- Print: the answer on one page, the CV on the next ---------- */
+  @page { size: Letter; margin: 0.44in 0.78in 0.46in; }
+  @media print {
+    html, body { background: #fff; }
+    body { color: #111; }
+    .chapters, .cv-actions, .vh { display: none; }
+    a { color: inherit; text-decoration-color: #999; text-underline-offset: 2px; }
+    .answer { padding: 0.12in 0 0; }
+    .kicker { flex-wrap: nowrap; margin-bottom: 16pt; font-size: 9.5pt; color: #555; }
+    .kicker-who { color: #111; }
+    h1 { font-size: 15pt; margin-bottom: 13pt; }
+    .points { border-top-color: #ccc; }
+    .point {
+      grid-template-columns: 1.45in minmax(0, 1fr);
+      column-gap: 0.25in;
+      padding: 9pt 0 10pt;
+      border-bottom-color: #ccc;
+      break-inside: avoid;
+    }
+    .point h2, .point p { font-size: 10.5pt; line-height: 1.42; }
+    .point p + p { margin-top: 4pt; }
+    .closing { margin: 10pt 0 0 1.7in; font-size: 10.5pt; line-height: 1.42; }
+    .closing + .closing { margin-top: 4pt; font-size: 9pt; color: #555; }
+    /* The CV page uses the same measurements as the PDF. */
+    .cv { margin-top: 0; padding-top: 0; border-top: 0; break-before: page; }
+    .sheet { font-size: 11.2px; line-height: 1.36; }
+    .sheet a { color: inherit; text-decoration: none; }
+    .sheet .name { font-size: 23px; line-height: 1.36; margin: 0 0 3px; }
+    .sheet .contact { font-size: 10.7px; line-height: 1.35; color: #2c2c2c; }
+    .sheet .sep { margin: 0 6px; color: #777; }
+    .sheet hr { border-top-color: #111; margin: 7px 0 5px; }
+    .sheet .label { width: 102px; font-size: 12.2px; line-height: 1.36; padding-right: 10px; }
+    .sheet .row .r, .sheet .sub { color: #222; }
+    .sheet .block { margin-bottom: 6px; break-inside: avoid; }
+    .sheet ul { margin: 2px 0 0; padding-left: 15px; }
+    .sheet li { margin-bottom: 2px; }
+    .sheet .skillgroup { margin-bottom: 3px; }
+    .sheet .courses { margin-top: 1px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="chapters" aria-label="Chapters">
+  <a href="#answer" data-text="Answer" aria-current="location">Answer</a>
+  <a href="#cv" data-text="CV">CV</a>
+</nav>
+
+<main>
+
+  <section id="answer" class="answer" aria-labelledby="question">
+    <p class="kicker"><span>AI Safety Camp application</span> <span class="kicker-who">Alejandro Guerrero Padrés</span></p>
+    <h1 id="question">What skills and experiences are you bringing?</h1>
+
+    <!-- sync:answer:start -->
+    <ul class="points" role="list">
+      <li class="point">
+        <h2>Experimental design and statistics</h2>
+        <div>
+          <p>
+            I can design quantitative experiments in Python and check robustness of results
+            under different data-cleaning, scoring, or modeling choices.
+          </p>
+          <p>
+            In a paid Forecasting Research Institute task (<a
+            href="https://github.com/nacapule/hfc-forecast-aggregation">HFC Forecast
+            Aggregation</a>,
+            <a href="https://github.com/nacapule/hfc-forecast-aggregation/blob/main/docs/memo.pdf">memo</a>),
+            I showed the best-performing way to combine forecasts (geometric mean) gave
+            different answers depending on whether a yes/no question was phrased positively or
+            negatively, and fixed it with the geometric mean of odds at no significant error
+            cost. Giving newer forecasts more weight also cut error
+            <span class="nw">12.6–14.8%</span>.
+          </p>
+        </div>
+      </li>
+      <li class="point">
+        <h2>LLM evaluation and verification</h2>
+        <div>
+          <p>
+            I have built Python and SQL checks that verify an LLM's work and claims against
+            evidence.
+          </p>
+          <p>
+            In my
+            <a href="https://github.com/nacapule/bnpl-fraud-workbench">BNPL Fraud Workbench</a>
+            project, I tested Opus 5.5 and Sol 6.1 choosing how to handle flagged orders
+            (approve, hold, decline, or escalate) and citing the written fraud policy,
+            shuffling facts and changing names to check consistency. Sol gave an allowed
+            decision in all 200 cases, yet automated checks caught 6 citing the wrong policy
+            rules, including one not in the policy.
+          </p>
+        </div>
+      </li>
+      <li class="point">
+        <h2>Mathematical modeling and simulation</h2>
+        <div>
+          <p>
+            I have built and expanded stochastic and optimization models in Python and C++. I
+            test systems' behaviors across high-dimensional parameter spaces, and generalize
+            research code into reusable tools.
+          </p>
+          <p>
+            With Dr. Manik Nava and Dr. Fernando Peruani, I revived a physics project on how
+            interacting particles form dense clusters on a lattice (<a
+            href="https://github.com/nacapule/LGCA">LGCA</a>). I sped up their C++ simulator
+            up to 2.4 times. I published it as a
+            <a href="https://nacapule.github.io/LGCA/lgca-viz/lgca-lab.html">general-purpose browser simulator</a>
+            for exploring many different lattice-gas models. We have used this to verify our
+            own third-order approximation stability analysis of cluster density.
+          </p>
+        </div>
+      </li>
+      <li class="point">
+        <h2>Data pipelines and reproducible code</h2>
+        <div>
+          <p>
+            I have experience cleaning records with Python and SQL pipelines and organizing
+            codebases to make results easy to test and reproduce.
+          </p>
+          <p>
+            At the Wikimedia Foundation, I built a Python and SQL workflow to classify and
+            ingest Wikipedia articles into Wikidata, and added parsers, raising daily capacity
+            150% and expanding the bot from three languages to six. I also build and run
+            automated tests to sanity-check data cleaning.
+          </p>
+        </div>
+      </li>
+      <li class="point">
+        <h2>Technical review and communication</h2>
+        <div>
+          <p>
+            I regularly check math and technical arguments for errors, apply rubrics
+            consistently, and explain quantitative ideas in writing and discussion.
+          </p>
+          <p>
+            At Art of Problem Solving, I grade math and physics solutions and co-instruct live
+            online classes; earlier I coached state and national physics olympiad teams (as a
+            participant, I won national gold and Ibero-American silver).
+          </p>
+        </div>
+      </li>
+    </ul>
+
+    <p class="closing">Code at <a href="https://github.com/nacapule">github.com/nacapule</a>.</p>
+    <p class="closing">LLMs were used to assist the writing of this answer.</p>
+    <!-- sync:answer:end -->
+  </section>
+
+  <section id="cv" class="cv" aria-labelledby="cv-title">
+    <h2 id="cv-title" class="vh">CV</h2>
+    <div class="cv-body">
+      <p class="cv-actions"><a class="btn" href="./cv.pdf" download="Alejandro-Guerrero-Padres-CV.pdf">Download PDF</a></p>
+
+      <!-- sync:cv:start -->
+      <article class="sheet">
+        <div class="name">Alejandro Guerrero Padrés</div>
+        <div class="contact">
+          <span>Mexico City, Mexico</span><span class="sep">|</span>
+          <span><a href="mailto:alejandro.g.padres@gmail.com">alejandro.g.padres@gmail.com</a></span><br>
+          <span><a href="https://github.com/nacapule">github.com/nacapule</a></span><span class="sep">|</span>
+          <span><a href="https://www.linkedin.com/in/alejandro-padres/">linkedin.com/in/alejandro-padres</a></span>
+        </div>
+
+        <hr>
+        <div class="section">
+          <h3 class="label">Summary</h3>
+          <div class="content">
+            Applied mathematician and quantitative researcher who builds mathematical
+            models, numerical simulations, statistical studies, and LLM evaluations,
+            with a background in physics, probability, and data engineering.
+          </div>
+        </div>
+
+        <hr>
+        <div class="section">
+          <h3 class="label">Education</h3>
+          <div class="content">
+            <div class="row"><span class="l">Universidad Nacional Autónoma de México (UNAM)</span></div>
+            <div class="row"><span class="sub">M.Sc. in Mathematical Sciences</span><span class="r">Starting Feb 2027</span></div>
+            <div class="row"><span class="sub">B.S. in Physics, GPA <span class="nw">9.3/10</span></span><span class="r">2020</span></div>
+            <div class="courses"><b>Coursework:</b> Stochastic Processes, Statistics, Convex Optimization, Advanced Algorithms, Neural Networks</div>
+          </div>
+        </div>
+
+        <hr>
+        <div class="section">
+          <h3 class="label">Honors</h3>
+          <div class="content">
+            <div class="block">
+              <div class="row"><span class="l">Silver Medal, Ibero-American Physics Olympiad</span><span class="r">2015</span></div>
+              <div>Highest score on the Mexican team; highest silver-medal score overall.</div>
+            </div>
+            <div class="block">
+              <div class="row"><span class="l">Gold Medal, National Physics Olympiad</span><span class="r">2014</span></div>
+            </div>
+            <div class="block">
+              <div class="row"><span class="l">Silver Medal, Latin American Astronomy and Astronautics Olympiad</span><span class="r">2014</span></div>
+            </div>
+          </div>
+        </div>
+
+        <hr>
+        <div class="section">
+          <h3 class="label">Experience</h3>
+          <div class="content">
+            <div class="block">
+              <div class="row"><span class="l">Art of Problem Solving</span><span class="r">Sep 2025 – Present</span></div>
+              <div class="row"><span class="sub">Grader, Assistant Instructor</span><span class="r">Remote</span></div>
+              <ul>
+                <li>Evaluate advanced mathematics and physics solutions for correctness
+                and reasoning quality, write tailored feedback, and co-instruct live
+                online classes.</li>
+              </ul>
+            </div>
+            <div class="block">
+              <div class="row"><span class="l">Wikimedia Foundation</span><span class="r">Dec 2021 – Mar 2022</span></div>
+              <div class="row"><span class="sub">Data Engineering</span><span class="r">Remote</span></div>
+              <ul>
+                <li>Automated manual metadata review with a Python and SQL workflow that
+                classifies and ingests Wikipedia articles into Wikidata with integrity
+                checks.</li>
+                <li>Added regex parsers expanding the bot from three languages to six
+                and raising daily capacity 150%.</li>
+              </ul>
+            </div>
+            <div class="block">
+              <div class="row"><span class="l">Instituto de Ciencias Físicas, UNAM</span><span class="r">Sep 2019 – May 2020</span></div>
+              <div class="row"><span class="sub">Quantitative Researcher</span><span class="r">Mexico City</span></div>
+              <ul>
+                <li>Analyzed Nikkei 225 market data in Python using time-series
+                methods, hypothesis tests, and rolling-correlation plots to identify
+                structural shifts in asset co-movement.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <hr>
+        <div class="section">
+          <h3 class="label">Projects</h3>
+          <div class="content">
+            <div class="block">
+              <div class="row"><span class="l"><a href="https://github.com/nacapule/bnpl-fraud-workbench">BNPL Fraud Workbench</a></span><span class="r">Python | MySQL | ML | LLM Evaluation</span></div>
+              <ul>
+                <li>Ran a pre-registered 200-case benchmark of Opus 5.5 and Sol 6.1
+                writing fraud memos with an automated policy verifier; Sol chose a valid
+                action in all 200 yet failed 6 on citations, including a nonexistent
+                clause.</li>
+                <li>Simulated seven review policies on event logs with delayed evidence
+                under a fixed budget; gradient boosting beat incumbent rules and held
+                its loss guardrail across 9 of 10 conditions, failing only under a
+                sign-up surge.</li>
+              </ul>
+            </div>
+            <div class="block">
+              <div class="row"><span class="l"><a href="https://github.com/nacapule/hfc-forecast-aggregation">HFC Forecast Aggregation</a></span><span class="r">Python | Pandas | Statistics</span></div>
+              <ul>
+                <li>Completed a Forecasting Research Institute task comparing five
+                probability-aggregation methods and time-decay weighting on 187 IARPA
+                questions using prior-day cutoffs.</li>
+                <li>Halving forecast weights each day cut Brier error
+                <span class="nw">12.6–14.8%</span> for the three methods tested; showed
+                that the geometric mean (the best-performing method) depends on whether
+                a binary question is phrased positively or negatively
+                (<span class="nw">0.266</span> vs. <span class="nw">0.330</span>), fixed
+                by using the geometric mean of odds at no significant error cost.</li>
+              </ul>
+            </div>
+            <div class="block">
+              <div class="row"><span class="l"><a href="https://github.com/nacapule/LGCA">LGCA — Lattice-Gas Simulation Lab</a></span><span class="r">C++ | WebAssembly | Python</span></div>
+              <ul>
+                <li>Sped up a C++ lattice-gas simulator <span class="nw">1.3–2.4×</span>
+                and published it as a WebAssembly browser lab. Doubling runs from 640k
+                to <span class="nw">1.28M steps</span> raised cluster density 62%,
+                falsifying apparent stability.</li>
+              </ul>
+            </div>
+            <div class="block">
+              <div class="row"><span class="l"><a href="https://github.com/nacapule/merchant-risk-screener">Merchant Risk Screener</a></span><span class="r">Python | SQL | LLM Evaluation</span></div>
+              <ul>
+                <li>Created a Python and SQL pipeline that screens merchants against a
+                written policy with an LLM, voiding any verdict without a verbatim
+                source quote; all 117 quotes verified.</li>
+              </ul>
+            </div>
+            <div class="block">
+              <div class="row"><span class="l"><a href="https://github.com/nacapule/inventory-replenishment-optimization">Inventory Replenishment Under a Capacity Limit</a></span><span class="r">Python | SQL | Optimization</span></div>
+              <ul>
+                <li>Compared five restocking policies over 52 weeks of retail data under
+                a capacity limit; a simple newsvendor rule beat an exact convex
+                optimizer by 4% out of sample.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <hr>
+        <div class="section">
+          <h3 class="label">Skills</h3>
+          <div class="content">
+            <div class="skillgroup"><span class="h">Programming:</span> Python (NumPy, SciPy, Pandas, Statsmodels, scikit-learn), SQL (MySQL, DuckDB), C++/WebAssembly, R, TypeScript</div>
+            <div class="skillgroup"><span class="h">Methods:</span> Probability and stochastic modeling, optimization, Monte Carlo and discrete-event simulation, experimental design, bootstrap inference, proper scoring rules, empirical LLM evaluation</div>
+            <div class="skillgroup"><span class="h">Engineering &amp; Tools:</span> Data pipelines and ETL, record parsing, reproducible workflows, automated testing, Git, GitHub Actions, Docker, LaTeX · English (C2), Spanish (native)</div>
+          </div>
+        </div>
+      </article>
+      <!-- sync:cv:end -->
+    </div>
+  </section>
+
+</main>
+
+<script>
+  /* Tracks which chapter is on screen. The page navigates cleanly without it. */
+  (function () {
+    var cv = document.getElementById('cv');
+    var links = document.querySelectorAll('.chapters a');
+    if (!cv || !links.length) return;
+    var queued = false;
+    function mark() {
+      queued = false;
+      var line = window.innerHeight * 0.35;
+      var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      var here = (cv.getBoundingClientRect().top <= line || (atEnd && window.scrollY > 0)) ? '#cv' : '#answer';
+      for (var i = 0; i < links.length; i++) {
+        if (links[i].getAttribute('href') === here) links[i].setAttribute('aria-current', 'location');
+        else links[i].removeAttribute('aria-current');
+      }
+    }
+    function queue() {
+      if (!queued) { queued = true; window.requestAnimationFrame(mark); }
+    }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('hashchange', queue);
+    mark();
+  })();
+</script>
+
+</body>
+</html>
